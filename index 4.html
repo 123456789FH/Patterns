@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تطبيق تعليم الأنماط — صف ثالث</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--pink:#ec4899;--pink2:#be185d}
+    body{font-family:'Tajawal',system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans Arabic',sans-serif;background:linear-gradient(180deg,#fff 0%,#fff5fb 60%,#ffe6f4 100%)}
+    .tab{cursor:pointer}
+    .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .7rem;border:1px solid #fbcfe8;border-radius:999px;background:#fff}
+    .pill{padding:.6rem 1rem;border-radius:1rem}
+    .card{backdrop-filter:blur(6px)}
+    .btn{transition:transform .1s ease}
+    .btn:active{transform:scale(.98)}
+    .shadow-soft{box-shadow:0 10px 35px -12px rgba(236,72,153,.35)}
+    .rtl-num{font-variant-numeric:tabular-nums}
+    .confetti{position:fixed;inset:0;pointer-events:none}
+  </style>
+</head>
+<body class="min-h-screen p-4">
+  <canvas id="confetti" class="confetti"></canvas>
+
+  <main class="max-w-5xl mx-auto">
+    <header class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-[var(--pink)] grid place-items-center text-white text-2xl font-extrabold">🔶</div>
+        <div>
+          <h1 class="text-xl sm:text-3xl font-extrabold text-[var(--pink2)]">تطبيق تعليم الأنماط — مبسّط وممتع للأطفال</h1>
+          <p class="text-gray-500">تعرّف، جرّب، العب، ثم اصنع نمطك الخاص ⭐</p>
+        </div>
+      </div>
+      <div class="chip text-sm">تصميم وبرمجة : <b>أ/ فاطمة هزازي</b></div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <button data-tab="intro" class="tab pill bg-pink-100 text-[var(--pink2)] font-bold">١) ما هو النمط؟</button>
+      <button data-tab="numbers" class="tab pill bg-white border border-pink-200">٢) أنماط الأعداد</button>
+      <button data-tab="shapes" class="tab pill bg-white border border-pink-200">٣) أنماط الأشكال</button>
+      <button data-tab="challenge" class="tab pill bg-white border border-pink-200">٤) تحدّي سريع</button>
+    </nav>
+
+    <!-- Intro -->
+    <section id="intro" class="mt-6 card rounded-3xl bg-white/90 p-6 sm:p-8 shadow-soft border border-pink-100">
+      <h2 class="text-2xl font-extrabold text-[var(--pink2)]">ما هو النَّمط؟</h2>
+      <p class="mt-3 text-gray-700 leading-8">النَّمط هو ترتيب <b>يتكرر</b> وفق <b>قاعدة</b>. قد يكون النمط أعدادًا (٢، ٤، ٦، ٨ … نزيد ٢ كل مرة)، أو أشكالًا وألوانًا (⭐ 🔵 ⭐ 🔵 … نكرر الشكلين)، أو نمطًا <b>متزايدًا</b> يبنى خطوةً خطوة.</p>
+
+      <div class="mt-5 grid sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-pink-100 p-4">
+          <h3 class="font-bold text-gray-800 mb-2">مثال أعداد</h3>
+          <div id="introNums" class="flex flex-wrap gap-2 text-lg"></div>
+          <button id="showRule1" class="mt-3 btn px-4 py-2 rounded-xl bg-[var(--pink)] text-white">أرني القاعدة</button>
+          <p id="rule1" class="mt-2 text-sm text-green-700 hidden">القاعدة: <b>نزيد ٢</b> في كل مرة.</p>
+        </div>
+        <div class="rounded-2xl border border-pink-100 p-4">
+          <h3 class="font-bold text-gray-800 mb-2">مثال أشكال</h3>
+          <div id="introShapes" class="text-3xl"></div>
+          <button id="showRule2" class="mt-3 btn px-4 py-2 rounded-xl bg-[var(--pink)] text-white">أرني القاعدة</button>
+          <p id="rule2" class="mt-2 text-sm text-green-700 hidden">القاعدة: <b>نكرر</b> الترتيب (⭐ ثم 🔵).</p>
+        </div>
+      </div>
+      <div class="mt-6 text-sm text-gray-600">تلميح: ابحث دائمًا عن <b>التغيّر</b> بين العناصر: ماذا يحدث من عنصر للذي بعده؟</div>
+    </section>
+
+    <!-- Number Patterns -->
+    <section id="numbers" class="hidden mt-6 card rounded-3xl bg-white/90 p-6 sm:p-8 shadow-soft border border-pink-100">
+      <div class="flex flex-wrap items-center gap-3 justify-between">
+        <h2 class="text-2xl font-extrabold text-[var(--pink2)]">أنماط الأعداد</h2>
+        <div class="text-sm text-gray-500">اختر القاعدة ثم احزر العدد التالي</div>
+      </div>
+      <div class="mt-4 grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] items-end">
+        <div>
+          <label class="text-sm text-gray-600">ابدئي من</label>
+          <input id="startNum" type="number" class="w-full border rounded-xl p-2" value="2">
+        </div>
+        <div>
+          <label class="text-sm text-gray-600">القاعدة</label>
+          <select id="op" class="border rounded-xl p-2">
+            <option value="+">نزيد</option>
+            <option value="-">نُنقِص</option>
+            <option value="*">نضرب</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm text-gray-600">بمقدار</label>
+          <input id="stepNum" type="number" class="w-24 border rounded-xl p-2" value="2">
+        </div>
+        <button id="makeSeq" class="btn px-4 py-2 rounded-xl bg-[var(--pink)] text-white">أنشئ النمط</button>
+      </div>
+
+      <div class="mt-5">
+        <div id="numSeq" class="flex flex-wrap gap-3 text-lg"></div>
+        <div id="numQ" class="mt-4 hidden">
+          <p class="text-gray-700">ما العدد التالي؟</p>
+          <div id="numChoices" class="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          <div id="numFeedback" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shape Patterns -->
+    <section id="shapes" class="hidden mt-6 card rounded-3xl bg-white/90 p-6 sm:p-8 shadow-soft border border-pink-100">
+      <h2 class="text-2xl font-extrabold text-[var(--pink2)]">أنماط الأشكال والألوان</h2>
+      <div class="mt-3 grid gap-3 sm:grid-cols-[1fr_auto] items-end">
+        <div class="text-sm text-gray-600">يتم اختيار ٣ أو ٤ رموز وتكرارها. اختاري الشكل التالي لإكمال النمط.</div>
+        <button id="newShapePattern" class="btn px-4 py-2 rounded-xl bg-[var(--pink)] text-white">نمط جديد</button>
+      </div>
+      <div class="mt-5">
+        <div id="shapeSeq" class="text-3xl select-none"></div>
+        <div id="shapeQ" class="mt-4 hidden">
+          <p class="text-gray-700">ما الشكل التالي؟</p>
+          <div id="shapeChoices" class="mt-2 flex flex-wrap gap-2"></div>
+          <div id="shapeFeedback" class="mt-2 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Challenge -->
+    <section id="challenge" class="hidden mt-6 card rounded-3xl bg-white/90 p-6 sm:p-8 shadow-soft border border-pink-100">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <h2 class="text-2xl font-extrabold text-[var(--pink2)]">تحدّي الأنماط (٥ أسئلة)</h2>
+        <button id="startChallenge" class="btn px-4 py-2 rounded-xl bg-[var(--pink)] text-white">ابدئي الآن</button>
+      </div>
+      <div class="mt-4">
+        <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+          <div id="barC" class="h-full bg-[var(--pink)] transition-all" style="width:0%"></div>
+        </div>
+        <div class="mt-2 text-sm text-gray-600">النتيجة: <b id="scoreC" class="rtl-num">0</b>/5</div>
+      </div>
+      <div id="arena" class="mt-4"></div>
+      <div id="doneC" class="hidden mt-5 text-center">
+        <h3 class="text-xl font-extrabold text-[var(--pink2)]">أحسنتِ! انتهى التحدي 🎉</h3>
+        <p class="text-gray-600">نتيجتك <b id="finalC"></b>/5</p>
+        <button id="againC" class="mt-3 btn px-4 py-2 rounded-xl bg-gray-100">إعادة</button>
+      </div>
+    </section>
+
+    <footer class="mt-8 text-center text-xs text-gray-500">
+      تصميم وبرمجة : <b>أ/ فاطمة هزازي</b> • هذا التطبيق تعليمي ومناسب للمرحلة الابتدائية 🌸
+    </footer>
+  </main>
+
+  <script>
+    // ——— Tabs ———
+    const tabs = document.querySelectorAll('.tab');
+    const sections = ['intro','numbers','shapes','challenge'].map(id=>document.getElementById(id));
+    tabs.forEach(t=>t.addEventListener('click',()=>{
+      tabs.forEach(b=>{b.classList.remove('bg-pink-100','text-[var(--pink2)]','font-bold'); b.classList.add('bg-white');});
+      t.classList.add('bg-pink-100','text-[var(--pink2)]','font-bold');
+      sections.forEach(s=>s.classList.add('hidden'));
+      document.getElementById(t.dataset.tab).classList.remove('hidden');
+    }));
+
+    // ——— Intro demos ———
+    const introNums = document.getElementById('introNums');
+    const introShapes = document.getElementById('introShapes');
+    const seq1 = [2,4,6,8,10,12];
+    introNums.innerHTML = seq1.map(x=>`<span class="chip rtl-num">${x}</span>`).join('');
+    introShapes.textContent = '⭐🔵⭐🔵⭐🔵⭐ ?';
+    document.getElementById('showRule1').onclick = ()=>document.getElementById('rule1').classList.remove('hidden');
+    document.getElementById('showRule2').onclick = ()=>document.getElementById('rule2').classList.remove('hidden');
+
+    // ——— Number patterns ———
+    const startNum = document.getElementById('startNum');
+    const stepNum = document.getElementById('stepNum');
+    const op = document.getElementById('op');
+    const makeSeq = document.getElementById('makeSeq');
+    const numSeq = document.getElementById('numSeq');
+    const numQ = document.getElementById('numQ');
+    const numChoices = document.getElementById('numChoices');
+    const numFeedback = document.getElementById('numFeedback');
+
+    function buildNumberSeq(a,op,b,len=6){
+      const arr=[a];
+      for(let i=1;i<len;i++){
+        if(op==='+') arr.push(arr[i-1]+b);
+        if(op==='-') arr.push(arr[i-1]-b);
+        if(op==='*') arr.push(arr[i-1]*b);
+      }
+      return arr;
+    }
+
+    function createNumberTask(){
+      const a = parseInt(startNum.value)||2;
+      const b = Math.max(1, parseInt(stepNum.value)||2);
+      const o = op.value;
+      const arr = buildNumberSeq(a,o,b,6);
+      numSeq.innerHTML = arr.slice(0,5).map(x=>`<span class="chip rtl-num">${x}</span>`).join('') + ' <span class="chip bg-yellow-50">؟</span>';
+      numQ.classList.remove('hidden');
+      numChoices.innerHTML='';
+      numFeedback.textContent='';
+
+      const correct = arr[5];
+      const pool = new Set([correct]);
+      while(pool.size<3){
+        let d = correct + (Math.floor(Math.random()*7)-3);
+        if(d===correct) d+= (Math.random()<.5?1:-1)*b;
+        if(o==='*'){ d = correct + (Math.random()<.5?-b:+b); }
+        pool.add(d);
+      }
+      const choices = Array.from(pool).sort(()=>Math.random()-.5);
+      choices.forEach(v=>{
+        const btn = document.createElement('button');
+        btn.className = 'btn pill bg-white border hover:bg-pink-50';
+        btn.textContent = v;
+        btn.onclick = ()=>{
+          if(v===correct){
+            numFeedback.innerHTML = '<span class="text-green-700">أحسنتِ! الإجابة صحيحة 🎉</span>';
+            boom();
+          }else{
+            numFeedback.innerHTML = '<span class="text-red-600">قريبة! جرّبي مرة أخرى.</span>';
+          }
+        };
+        numChoices.appendChild(btn);
+      });
+    }
+    makeSeq.onclick = createNumberTask;
+    createNumberTask();
+
+    // ——— Shape patterns ———
+    const icons = ['⭐','🔺','🔵','🟢','🟡','🟣','🟠','🔶','🔷','🟦','🟥','🟩','❤️','🧡','💚','💙'];
+    const shapeSeq = document.getElementById('shapeSeq');
+    const shapeQ = document.getElementById('shapeQ');
+    const shapeChoices = document.getElementById('shapeChoices');
+    const shapeFeedback = document.getElementById('shapeFeedback');
+    let currentShapeCorrect = null;
+
+    function newShapePattern(){
+      const length = Math.random()<0.5?3:4;
+      const parts = [];
+      while(parts.length<length){
+        const s = icons[Math.floor(Math.random()*icons.length)];
+        if(!parts.includes(s)) parts.push(s);
+      }
+      const full = [];
+      for(let i=0;i<7;i++){ full.push(parts[i%length]); }
+      currentShapeCorrect = parts[7%length] || parts[0];
+      shapeSeq.textContent = full.join(' ') + '  ?';
+      shapeQ.classList.remove('hidden');
+      shapeChoices.innerHTML=''; shapeFeedback.textContent='';
+      const set = new Set([currentShapeCorrect]);
+      while(set.size<4){ set.add(icons[Math.floor(Math.random()*icons.length)]); }
+      const ch = Array.from(set).sort(()=>Math.random()-.5);
+      ch.forEach(ic=>{
+        const b=document.createElement('button');
+        b.className='btn text-2xl px-3 py-2 rounded-xl border bg-white hover:bg-pink-50';
+        b.textContent=ic;
+        b.onclick=()=>{
+          if(ic===currentShapeCorrect){ shapeFeedback.innerHTML='<span class="text-green-700">يا سلام! صحيح 🎉</span>'; boom(); }
+          else{ shapeFeedback.innerHTML='<span class="text-red-600">ليست صحيحة، راقبي الترتيب المتكرر.</span>'; }
+        }
+        shapeChoices.appendChild(b);
+      });
+    }
+    document.getElementById('newShapePattern').onclick = newShapePattern;
+    newShapePattern();
+
+    // ——— Challenge Mode ———
+    const startChallenge = document.getElementById('startChallenge');
+    const arena = document.getElementById('arena');
+    const barC = document.getElementById('barC');
+    const scoreC = document.getElementById('scoreC');
+    const doneC = document.getElementById('doneC');
+    const finalC = document.getElementById('finalC');
+    const againC = document.getElementById('againC');
+    let idx=0,score=0;
+
+    function mkNumQuestion(){
+      const a = 2 + Math.floor(Math.random()*8);
+      const o = ['+','-','*'][Math.floor(Math.random()*3)];
+      const b = o==='*' ? [2,3,4][Math.floor(Math.random()*3)] : 1 + Math.floor(Math.random()*5);
+      const arr = buildNumberSeq(a,o,b,6);
+      const correct = arr[5];
+      const pool = new Set([correct]);
+      while(pool.size<4){ pool.add(correct + (Math.floor(Math.random()*7)-3) || correct+b); }
+      const choices = Array.from(pool).sort(()=>Math.random()-.5);
+      arena.innerHTML = `
+        <div class="text-lg text-gray-800">أكملي النمط: ${arr.slice(0,5).join(' ، ')} ، <b>؟</b></div>
+        <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2" id="opt"></div>`;
+      const opt = document.getElementById('opt');
+      choices.forEach(v=>{
+        const btt=document.createElement('button');
+        btt.className='btn pill bg-white border hover:bg-pink-50';
+        btt.textContent=v;
+        btt.onclick=()=>judge(v===correct);
+        opt.appendChild(btt);
+      });
+    }
+
+    function mkShapeQuestion(){
+      const length = Math.random()<0.5?3:4;
+      const parts = [];
+      while(parts.length<length){
+        const s = icons[Math.floor(Math.random()*icons.length)];
+        if(!parts.includes(s)) parts.push(s);
+      }
+      const full = [];
+      for(let i=0;i<7;i++){ full.push(parts[i%length]); }
+      const correct = parts[7%length] || parts[0];
+      const set = new Set([correct]);
+      while(set.size<4){ set.add(icons[Math.floor(Math.random()*icons.length)]); }
+      const ch = Array.from(set).sort(()=>Math.random()-.5);
+      arena.innerHTML = `
+        <div class="text-lg text-gray-800">أكملي النمط: <span class="text-2xl">${full.join(' ')}</span> <b>؟</b></div>
+        <div class="mt-3 flex flex-wrap gap-2" id="opt"></div>`;
+      const opt = document.getElementById('opt');
+      ch.forEach(ic=>{
+        const b=document.createElement('button');
+        b.className='btn text-2xl px-3 py-2 rounded-xl border bg-white hover:bg-pink-50';
+        b.textContent=ic;
+        b.onclick=()=>judge(ic===correct);
+        opt.appendChild(b);
+      });
+    }
+
+    function judge(ok){
+      if(ok){ score++; boom(); }
+      idx++; scoreC.textContent=score; barC.style.width = (idx/5*100)+'%';
+      if(idx>=5){ finishC(); } else { nextQ(); }
+    }
+
+    function nextQ(){ Math.random()<0.5 ? mkNumQuestion() : mkShapeQuestion(); }
+
+    function finishC(){
+      arena.innerHTML=''; doneC.classList.remove('hidden'); finalC.textContent=score; boom(120);
+    }
+    startChallenge.onclick = ()=>{ idx=0; score=0; scoreC.textContent=0; barC.style.width='0%'; doneC.classList.add('hidden'); nextQ(); };
+    againC.onclick = ()=>startChallenge.click();
+
+    // ——— Confetti ———
+    const cvs = document.getElementById('confetti'); const ctx = cvs.getContext('2d');
+    let conf=[]; function rs(){ cvs.width=innerWidth; cvs.height=innerHeight; } addEventListener('resize',rs); rs();
+    function boom(count=40){ for(let i=0;i<count;i++){ conf.push({x:Math.random()*cvs.width, y:-10, s: 4+Math.random()*6, v: 2+Math.random()*3, r: Math.random()*Math.PI}); } }
+    (function loop(){ ctx.clearRect(0,0,cvs.width,cvs.height); conf.forEach(p=>{ p.y+=p.v; p.r+=0.05; const w=p.s, h=p.s*0.6; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=['#ec4899','#f472b6','#fca5a5','#f59e0b','#10b981'][Math.floor(Math.random()*5)]; ctx.fillRect(-w/2,-h/2,w,h); ctx.restore();}); conf=conf.filter(p=>p.y<cvs.height+20); requestAnimationFrame(loop); })();
+  </script>
+</body>
+</html>
